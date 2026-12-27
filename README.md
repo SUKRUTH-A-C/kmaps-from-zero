@@ -2,6 +2,8 @@
 
 A website that teaches Karnaugh maps from the first bit to six letters, and solves any K-map step by step.
 
+Created by **Sukruth A C**.
+
 **Open it here: https://sukruth-a-c.github.io/kmaps-from-zero/**
 
 ## What is in it
@@ -35,3 +37,7 @@ Progress is saved only in the visitor's own browser.
 ## Thanks
 
 This site uses [three.js](https://threejs.org) (MIT) and the fonts Lexend, Unbounded and JetBrains Mono (SIL Open Font License). The licence texts are in `licenses/`.
+
+## Owner
+
+Created and owned by Sukruth A C. © 2026 Sukruth A C.
