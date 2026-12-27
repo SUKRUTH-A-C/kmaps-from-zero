@@ -3,7 +3,7 @@
 'use strict';
 const L = Logic, D = Draw, U = UI, { range } = L, { $, $$, fmt, esc, ic } = U;
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]), sorted = a => a.slice().sort((x, y) => x - y);
-const tidy = s => String(s).toLowerCase().replace(/[`\s]/g, '').replace(/\.(?!\d)|(?<!\d)\.(?=\D)/g, '').replace(/[’‘′]/g, "'").replace(/−/g, '-').replace(/and/g, ',').replace(/,+/g, ',');
+const tidy = s => String(s).toLowerCase().replace(/[`\s]/g, '').replace(/\.(?!\d)/g, '').replace(/[’‘′]/g, "'").replace(/−/g, '-').replace(/and/g, ',').replace(/,+/g, ',');
 
 /* Blanks that are words become a small choice, so nobody fails because of spelling. */
 const WORDCHOICE = { moves: ['moves', 'stops'], different: ['same', 'different'], same: ['same', 'different'], changes: ['changes', 'stays the same'], top: ['top', 'bottom'], last: ['first', 'second', 'last'], columns: ['rows', 'columns'], third: ['first', 'second', 'third', 'last'], right: ['left', 'right'], both: ['one', 'both'], upper: ['upper', 'lower'], lower: ['upper', 'lower'], plain: ['plain', "with a ' mark"], no: ['yes', 'no'], yes: ['yes', 'no'], essential: ['essential', 'not needed'] };
@@ -87,7 +87,7 @@ function mount(host, q, o) {
     A.ready = () => val !== null; A.mark = () => ({ right: !!q.options[val].correct, say: q.options[val].whyWrong || '' });
     A.lock = () => $$('[data-i]', I).forEach((b, i) => { b.disabled = true; b.classList.add(q.options[i].correct ? 'yes' : i === val ? 'no' : 'rest'); });
   } else if (q.type === 'number' || q.type === 'shortText') {
-    I.innerHTML = `<label class="line"><span class="vh">Your answer</span><input type="text" ${q.type === 'number' ? 'inputmode="text"' : ''} autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your answer"></label>`; const f = $('input', I); f.oninput = change;
+    I.innerHTML = `<label class="line"><span class="vh">Your answer</span><input type="text" ${q.type === 'number' ? `inputmode="${Number.isInteger(q.answer) && q.answer >= 0 ? 'numeric' : 'text'}"` : ''} autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your answer"></label>`; const f = $('input', I); f.oninput = change;
     A.ready = () => !!f.value.trim(); A.focus = () => f.focus({ preventScroll: true });
     A.mark = () => { if (q.type === 'number') { const x = tidy(f.value.replace(/,(?=\d{3}(\D|$))/g, '').replace(/,/g, '.')).replace(/[^\d.-]/g, ''), v = Number(x); if (!/\d/.test(x)) return { retry: true, say: 'Write a number.' }; return { right: v === q.answer }; } const strip = s => tidy(s).replace(/^(y=|σm|πm|m|[σπ])+/g, '').replace(/[(),]/g, ' ').replace(/\s+/g, ' ').trim(), t = strip(f.value); return { right: q.accept.some(a => strip(a) === t || strip(a).replace(/ /g, '') === t.replace(/ /g, '') && !/\d \d/.test(strip(a).replace(/\b[01]+\b/g, ''))) }; };
     A.lock = () => { f.disabled = true; };

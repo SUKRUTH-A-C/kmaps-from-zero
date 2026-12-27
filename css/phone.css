@@ -1,0 +1,84 @@
+/* Made for phones: one hand, one thumb, small screens, notches, and phones held sideways */
+@media (max-width:760px){
+  html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;scroll-padding-top:70px}
+  button,a,summary,select,[data-cell],[data-in]{touch-action:manipulation}
+  .wrap{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+  main{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+  .top{padding-top:env(safe-area-inset-top)}.top .wrap{min-height:56px}.logo{font-size:.92rem}.logo svg{width:32px;height:32px}
+  h1{font-size:clamp(1.3rem,1.02rem + 1.9vw,1.75rem)}
+
+  /* The bar at the bottom floats like a piece of glass */
+  .dock{inset:auto max(10px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));padding:6px;gap:4px;border:1.5px solid color-mix(in srgb,var(--link) 34%,transparent);border-radius:26px;background:var(--glass);box-shadow:0 12px 34px rgb(0 0 0/.42)}
+  .dock a{padding:7px 2px 6px;border-radius:20px;transition:background .2s,color .2s,transform .12s}.dock a:active{transform:scale(.93)}.dock a[aria-current]{box-shadow:0 4px 18px color-mix(in srgb,var(--glow) 50%,transparent)}
+  #toast{bottom:calc(108px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center}
+  .sub{position:sticky;top:56px;z-index:6;margin:0;padding-block:8px;background:linear-gradient(var(--bg) 55%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 28px),transparent)}
+
+  /* Home: the machine above, a glass card within reach of the thumb */
+  .view{margin-top:calc(-56px - env(safe-area-inset-top));height:100vh;height:100svh}.pass{margin-top:calc(-100vh + 56px);margin-top:calc(-100svh + 56px)}
+  .pane3,.pane3:first-child{align-items:flex-end;min-height:100vh;min-height:100svh;padding-bottom:calc(98px + env(safe-area-inset-bottom))}.pane3:first-child{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
+  .pane3>.wrap{padding-inline:12px}.pane3 .htext,.pane3:not(:first-child) .htext{width:100%;padding:16px 18px 18px;border-radius:28px;border:1.5px solid color-mix(in srgb,var(--link) 30%,transparent);background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:0 18px 44px rgb(0 0 0/.36)}
+  .pane3 h1{font-size:clamp(1.3rem,.7rem + 3.5vw,1.9rem)}.pane3 h2{font-size:clamp(1.18rem,.72rem + 2.7vw,1.6rem)}.pane3 p{margin:.5em 0;font-size:1rem;line-height:1.5}.pane3 p.small{font-size:.92rem}
+  .hero-bit{margin-bottom:6px}.hero-bit .bit{width:52px}.bubble{margin-bottom:12px!important;font-size:.92rem!important}
+  .hacts{gap:10px;margin-top:.9em}.hacts .btn{flex:1 1 132px;min-height:52px;font-size:1rem}
+  .says,.says.on{left:0;right:0;top:calc(70px + env(safe-area-inset-top));bottom:auto}.flat3{inset:70px 0 46%}
+  .sec{padding-block:56px 0}.sec>h2,.sec .h{font-size:1.3rem}.lead{font-size:1.02rem}
+  .run{padding:12px;border-radius:26px}.block{padding:20px;border-radius:26px}.two{gap:16px}
+
+  /* Missions on the home page: swipe from card to card */
+  .sec .mcards{display:flex;gap:14px;margin-inline:-16px;padding:6px 16px 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sec .mcards::-webkit-scrollbar{display:none}.sec .mcard{flex:0 0 min(300px,80vw);scroll-snap-align:start}
+  .mtext{padding:12px 16px 16px}
+
+  /* The journey: the island above, its card below */
+  .journey,.journey.wide{height:calc(100vh - 236px - env(safe-area-inset-bottom));height:calc(100svh - 236px - env(safe-area-inset-bottom));min-height:470px;max-height:760px;margin-top:10px;border-radius:28px}.journey.wide{height:min(86vh,780px);height:min(86svh,780px);border-radius:0}
+  .jcard,.wide .jcard{inset:auto 10px 66px;width:auto;padding:12px 14px 14px;border-radius:22px}.jcard h3{margin:.1em 0 .25em;font-size:1.08rem}.jcard small{font-size:.82rem}.jprog{height:10px;margin-top:8px}.jcard .jstate{margin:.45em 0 0;font-size:.88rem}.jcard .acts2{flex-wrap:nowrap;margin-top:10px}.jcard .acts2 .btn{flex:1 1 auto;padding-inline:.8em}
+  .jnav{top:34%;bottom:auto;width:46px;height:46px;border-radius:50%;background:var(--glass);box-shadow:none;border:1.5px solid color-mix(in srgb,var(--link) 40%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.jnav:active:not(:disabled){transform:scale(.9)}.jnav.prev{left:10px;right:auto}.jnav.next{right:10px}
+  .jdots{justify-content:flex-start;padding:10px 12px 14px;scroll-snap-type:x proximity}.jdots button{height:36px;scroll-snap-align:center}
+  .chead .lead,.chead .acts2{display:none}.chead h1{font-size:1.35rem}.legend2{justify-content:center}
+
+  /* Pop-ups come up from the bottom */
+  dialog,dialog.wide{width:100%;max-width:100%;max-height:88vh;max-height:min(88svh,88dvh);margin:auto 0 0;border-width:1.5px 0 0;border-radius:30px 30px 0 0;padding-bottom:env(safe-area-inset-bottom);overscroll-behavior:contain}
+  dialog[open]{animation:sheet .38s cubic-bezier(.2,.9,.25,1)}@keyframes sheet{from{transform:translateY(100%)}}
+  .dhead{padding-top:22px}.dhead::before{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:color-mix(in srgb,var(--soft) 55%,transparent)}
+  .seg.wide{flex-wrap:wrap}
+
+  /* Calculator: the map comes first, and the answer floats along */
+  .calc{padding-top:14px}.cin h1{font-size:1.25rem}.cin .lead{display:none}
+  .cin .tools{margin:.5em 0 .3em;gap:4px 8px;justify-content:flex-start}.cin .tools .seg button{min-width:36px;padding-inline:.4em}.cin .tools .seg span{display:none}.cin .tools .acts2{flex-wrap:nowrap;gap:0}.cin .tools .btn.quiet{padding-inline:.45em;font-size:.93rem}.cin .tools .icon{width:38px}
+  .way{padding:8px 0 2px;min-height:0}.way:has(.legend){order:1;padding:0}.legend{justify-content:center}
+  .under{justify-content:center}.cout>.tabs{flex-wrap:nowrap;margin-inline:-16px;padding-inline:16px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+  .floatans{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;min-height:48px;max-height:92px;padding:8px 16px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--link) 36%,transparent);border-radius:20px;background:var(--glass);font:700 1.08rem/1.6 var(--mono);box-shadow:0 10px 30px rgb(0 0 0/.35);transition:opacity .25s,transform .35s var(--spring)}.floatans.off{opacity:0;transform:translateY(24px);pointer-events:none}.floatans[hidden]{display:none}
+  .board3{border-radius:22px}
+
+  /* Lessons and tests: the buttons are one glass bar at the thumb */
+  .shead{padding:calc(6px + env(safe-area-inset-top)) 10px 6px;gap:10px}
+  .card{padding-top:14px}.card>p,.card li,.frame p{font-size:1.04rem}
+  .sfoot{padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1.5px solid color-mix(in srgb,var(--link) 26%,transparent);border-radius:26px 26px 0 0}.sfoot .btn{min-height:52px}.sfoot .bit{right:14px}
+  .play{padding:14px 10px 18px;border-radius:24px;margin-inline:-6px}
+  .opts.short{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px}.keys button{min-height:50px}
+
+  /* Missions: the scene stays in sight while you work */
+  .mgrid{padding:6px 14px calc(30px + env(safe-area-inset-bottom));gap:14px}.mscene{display:contents}.mscene .mart{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:3;border-radius:22px;box-shadow:0 14px 30px var(--bg)}.mission .mart .art{max-height:25vh;max-height:25svh}.mout{margin-top:-34px;z-index:4}.mins{margin-top:4px;gap:10px 8px}.minp{min-height:48px;font-size:.88rem}
+  .steps4{gap:4px}.steps4 li{padding:.4em .62em;font-size:.82rem}.macts .btn{flex:1 1 auto}
+  .chtitle{gap:14px}.tilebig{width:62px;height:58px;font-size:1.3rem;border-radius:17px}.testbox{padding:18px}.testbox .btn{flex:1}
+}
+@media (max-width:360px){
+  body{font-size:15.5px}.hero-bit{display:none}.dock a{font-size:.74rem}.logo{font-size:.84rem}.cin .tools .seg button{min-width:32px}.cin .tools .btn.quiet{font-size:.86rem;padding-inline:.35em}.cin .tools .icon{width:33px}
+}
+@media (max-width:760px) and (max-height:700px){.hero-bit{display:none}.pane3 p{font-size:.95rem}.journey{min-height:340px}.jcard small,.jprog{display:none}.jcard{padding:10px 12px 12px}.jnav{top:26%}.cin h1{font-size:1.1rem}.calc{padding-top:8px}}
+/* A phone held sideways: little height, so the bars become thin */
+@media (max-height:520px) and (min-width:561px){
+  .top{position:relative}.top .wrap{min-height:52px}.view{margin-top:-52px}.pass{margin-top:calc(-100vh + 52px);margin-top:calc(-100svh + 52px)}.pane3:first-child{min-height:calc(100vh - 52px);min-height:calc(100svh - 52px)}.pane3{padding-bottom:0}
+  .pane3 .htext{width:min(470px,50%);padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.pane3 h1{font-size:1.5rem}.pane3 h2{font-size:1.4rem}.pane3 p{margin:.4em 0;font-size:.95rem}.hero-bit{display:none}.hacts{margin-top:.8em}.hacts .btn{min-height:46px;font-size:.95rem}
+  .says{bottom:12px}.wrap,.shead,.card{padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+  .shead{padding-block:4px}.card{padding-top:8px}.sfoot{padding-block:7px}.sfoot .feedback:not(:empty){max-height:24vh;margin-bottom:6px}.sfoot .btn{min-height:44px}.sfoot .bit{display:none}
+  .journey,.journey.wide{height:calc(100vh - 20px);height:calc(100svh - 20px);min-height:300px}.jcard,.wide .jcard{left:14px;top:12px;bottom:auto;width:min(300px,42%);padding:12px 14px}.jcard p:not(.jstate){display:none}.jnav{bottom:64px;top:auto}
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.cin,.cout{display:block}.board3{height:84vh;height:84svh}.floatans{display:none}
+  .mgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}.mscene{position:sticky;top:52px;display:block}.mission .mart .art{max-height:52vh;max-height:52svh}.mins:has(:disabled){display:none}
+  dialog,dialog.wide{max-height:96vh;max-height:96svh}
+}
+/* Small phones held sideways use the menu at the top, so the bar at the bottom takes no height */
+@media (max-height:520px) and (min-width:561px) and (max-width:760px){
+  .dock{display:none}.top nav{display:flex}.top nav a{padding:0 .8em}.logo span{display:none}main{padding-bottom:40px}.pane3,.pane3:first-child{align-items:center;padding-bottom:0}.sub{position:static}#toast{bottom:16px}.floatans{bottom:12px}
+  .cout>.tabs{margin-inline:0;padding-inline:0}.chead .acts2{display:flex}
+}

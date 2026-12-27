@@ -18,7 +18,7 @@ function burst(from, o) {
 /* Lit keys that rain down after a win. */
 function rain(ms) {
   if (calm()) return; const c = document.createElement('canvas'); c.className = 'rain'; document.body.append(c); const x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, col = HUES.map(css), P = Array.from({ length: Math.min(130, W / 8) }, () => ({ x: Math.random() * W, y: -40 - Math.random() * H * .9, s: 9 + Math.random() * 15, v: 150 + Math.random() * 230, w: Math.random() * 6, r: Math.random() * 6, q: (Math.random() - .5) * 7, c: pick(col), d: pick(['1', '0', '', '', '1']) })), t0 = performance.now(), end = ms || 2600; let last = t0;
-  (function go(now) { const dt = Math.min(.05, (now - last) / 1000), t = now - t0; last = now; x.clearRect(0, 0, W, H); x.globalAlpha = Math.max(0, Math.min(1, (end - t) / 500)); P.forEach(p => { p.y += p.v * dt; p.r += p.q * dt; x.save(); x.translate(p.x + Math.sin(p.w + t / 420) * 22, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.w + t / 260) * .45 + .55); x.fillStyle = p.c; x.beginPath(); x.roundRect(-p.s / 2, -p.s / 2, p.s, p.s, p.s / 4); x.fill(); if (p.d && p.s > 14) { x.fillStyle = '#04122e'; x.font = `700 ${p.s * .66}px Lexend, sans-serif`; x.textAlign = 'center'; x.fillText(p.d, 0, p.s * .24); } x.restore(); }); if (t < end) requestAnimationFrame(go); else c.remove(); })(t0);
+  (function go(now) { const dt = Math.min(.05, (now - last) / 1000), t = now - t0; last = now; x.clearRect(0, 0, W, H); x.globalAlpha = Math.max(0, Math.min(1, (end - t) / 500)); P.forEach(p => { p.y += p.v * dt; p.r += p.q * dt; x.save(); x.translate(p.x + Math.sin(p.w + t / 420) * 22, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.w + t / 260) * .45 + .55); x.fillStyle = p.c; x.beginPath(); x.roundRect ? x.roundRect(-p.s / 2, -p.s / 2, p.s, p.s, p.s / 4) : x.rect(-p.s / 2, -p.s / 2, p.s, p.s); x.fill(); if (p.d && p.s > 14) { x.fillStyle = '#04122e'; x.font = `700 ${p.s * .66}px Lexend, sans-serif`; x.textAlign = 'center'; x.fillText(p.d, 0, p.s * .24); } x.restore(); }); if (t < end) requestAnimationFrame(go); else c.remove(); })(t0);
 }
 /* Counts a number up on the page. */
 function count(el, to, after) { const s = after || ''; if (calm()) { el.textContent = to + s; return; } const t0 = performance.now(); (function go(now) { const q = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - q, 4); el.textContent = Math.round(to * e) + s; if (q < 1 && el.isConnected) requestAnimationFrame(go); })(t0); }
@@ -29,5 +29,9 @@ function wipe(run) {
   if (calm() || document.querySelector('.wipe')) return run(); const w = document.createElement('div'); w.className = 'wipe'; w.innerHTML = Array.from({ length: 16 }, (_, i) => { const r = i >> 2, c = i & 3, step = r % 2 ? r * 4 + 3 - c : i; return `<i style="--k:${step}"></i>`; }).join(''); document.body.append(w);
   setTimeout(() => { run(); w.classList.add('out'); setTimeout(() => w.remove(), 620); }, 480);
 }
-window.Fx = { calm, bit, burst, rain, count, reveal, wipe };
+/* A short tap that the hand can feel, on phones that can do it. */
+const buzz = ms => { if (!calm() && navigator.vibrate) try { navigator.vibrate(ms || 8); } catch (_) { /* not allowed */ } };
+/* The 3D files come only when a page needs them, and never if the visitor wants to save data. */
+let three = null; const load3D = () => three || (three = new Promise((ok, no) => { if (window.THREE && window.Board3D) return ok(); if (navigator.connection && navigator.connection.saveData) return no(); const L3 = ['vendor/three', 'gl', 'scene', 'journey', 'board']; let left = L3.length; L3.forEach(n => { const s = document.createElement('script'); s.src = `js/${n}.js`; s.async = false; s.onload = () => { if (!--left) ok(); }; s.onerror = no; document.head.append(s); }); }));
+window.Fx = { buzz, load3D, calm, bit, burst, rain, count, reveal, wipe };
 })();

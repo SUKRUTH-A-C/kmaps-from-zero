@@ -1,14 +1,14 @@
 /* What both 3D scenes share: the picture loop, studio light, rounded shapes and the glowing floor. */
 (function () {
 'use strict';
-const range = Logic.range, smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
+const range = Logic.range, lite = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820, smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
 /* A value that glides to its goal without a jerk, however fast or slow the pictures come. */
 function spring(v, speed) { let x = v, d = 0; return { get v() { return x; }, set v(y) { x = y; d = 0; }, to(goal, dt) { const w = speed, k = 1 + w * dt + .48 * w * w * dt * dt + .235 * w * w * w * dt * dt * dt, c = x - goal, t = (d + w * c) * dt; d = (d - w * t) / k; x = goal + (c + t) / k; return x; } }; }
 
 function stage(host, o) {
   const T = window.THREE; if (!T) return null; let R; try { R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (_) { return null; }
   const S = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 160), C = {}; host.append(R.domElement); R.domElement.setAttribute('aria-hidden', 'true');
-  let w = 1, h = 1, budget = innerWidth < 760 ? 1.1e6 : 2.3e6, raf = 0, last = 0, clock = 0, seen = true, dead = false, n = 0, sum = 0, env = null, still = !!o.calm;
+  let w = 1, h = 1, budget = lite ? 9e5 : innerWidth < 760 ? 1.1e6 : 2.3e6, raf = 0, last = 0, clock = 0, seen = true, dead = false, n = 0, sum = 0, env = null, still = !!o.calm;
   const ratio = () => Math.max(.6, Math.min(devicePixelRatio || 1, 2, Math.sqrt(budget / (w * h))));
   function size() { w = host.clientWidth || 600; h = host.clientHeight || 500; R.setPixelRatio(ratio()); R.setSize(w, h, false); cam.aspect = w / h; o.size && o.size(w, h); cam.updateProjectionMatrix(); }
   /* The studio: soft boxes of light that show up as highlights on the keys and the metal. */
@@ -22,7 +22,7 @@ function stage(host, o) {
   function frame(now) {
     raf = 0; if (dead) return; const dt = last ? Math.min(.05, (now - last) / 1000) : .016, gap = now - last; last = now; clock += dt; const busy = o.frame(dt, clock); R.render(S, cam);
     /* If the pictures come too slowly, use fewer points. The movement keeps its speed. */
-    if (!still && gap < 300 && ++n > 12) { sum += gap; if (n === 52) { const ms = sum / 40; if (ms > 21 && budget > 3.2e5) { budget *= ms > 34 ? .5 : .72; size(); } n = sum = 0; } }
+    if (!still && gap < 300 && ++n > 12) { sum += gap; if (n === 52) { const ms = sum / 40; if (ms > 21 && budget > 3.2e5) { budget *= ms > 34 ? .5 : .72; size(); } n = sum = 0; if (ms > 40 && budget < 4.2e5) document.documentElement.classList.add('slow'); } }
     if (!still || busy) go();
   }
   const go = () => { if (!raf && !dead && seen && !document.hidden) raf = requestAnimationFrame(frame); }, wake = () => { if (!raf) last = 0; go(); }, vis = () => wake();
@@ -48,5 +48,7 @@ function floor(st, far) {
 }
 /* A soft round light. */
 function glowMap(T) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.5)'); g.addColorStop(.6, 'rgba(255,255,255,.11)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); }
-window.GL = { stage, spring, smooth, box, keycap, floor, glowMap };
+/* A glossy surface. Phones get the same colours with less work for each point. */
+const skin = (T, o) => { if (!lite) return new T.MeshPhysicalMaterial(o); const q = Object.assign({}, o); delete q.clearcoat; delete q.clearcoatRoughness; return new T.MeshStandardMaterial(q); };
+window.GL = { lite, skin, stage, spring, smooth, box, keycap, floor, glowMap };
 })();

@@ -9,7 +9,7 @@ const link = (href, t, cls) => `<a class="btn ${cls || ''}" href="#${href}">${t}
 
 const lightOut = matchMedia('(prefers-color-scheme:light)');
 function applySettings() {
-  const t = S().set.look, light = t === 'light' || (t === 'auto' && lightOut.matches); root.dataset.theme = light ? 'light' : 'dark'; root.classList.toggle('calm', !!S().set.calm); if (stage3) stage3.colours(); if (trip) trip.colours(); Calc.colours();
+  const t = S().set.look, light = t === 'light' || (t === 'auto' && lightOut.matches); root.dataset.theme = light ? 'light' : 'dark'; root.classList.toggle('calm', !!S().set.calm); $('meta[name=theme-color]').content = light ? '#f2f6ff' : '#04060e'; if (stage3) stage3.colours(); if (trip) trip.colours(); Calc.colours();
 }
 let stage3 = null, trip = null; lightOut.addEventListener('change', () => applySettings());
 const status = n => C.passed(n) ? 'passed' : C.known(n) ? 'known' : C.open(n) ? 'open' : 'locked';
@@ -42,7 +42,7 @@ function mapReady() { const m = $('.cmap'); if (m) { watch.observe(m); drawCours
 /* ---------- The journey ----------
    The same path in 3D. Without 3D, or if somebody prefers a list, the keys above are shown. */
 function journey(host, o) {
-  o = o || {}; const list = C.CH.map(c => ({ id: c.id, title: c.title, state: status(c.id) })), here = C.passed(C.LAST) ? C.LAST - 1 : C.current() - 1, first = t => t.split(/(?<=[.!?]) /)[0]; let io = null, dead = false;
+  o = o || {}; const list = C.CH.map(c => ({ id: c.id, title: c.title, state: status(c.id) })), here = C.passed(C.LAST) ? C.LAST - 1 : C.current() - 1, first = t => (/^.*?[.!?](?= |$)/.exec(t) || [t])[0]; let io = null, dead = false;
   const flat = () => { host.className = ''; host.innerHTML = courseMap(); mapReady(); }; if (S().set.list || !window.WebGLRenderingContext) { flat(); return () => 0; }
   host.className = `journey${o.wide ? ' wide' : ''}`; host.innerHTML = `<div class="jgl"></div><div class="jtags" aria-hidden="true">${list.map(c => `<div class="jtag ${c.state}"><b>${esc(c.title)}</b>${c.state === 'locked' ? ic('lock') : c.state === 'passed' ? `<em>${C.grade(C.best(c.id))}</em>` : ''}</div>`).join('')}</div><div class="jcard" aria-live="polite"></div><button type="button" class="jnav prev" aria-label="Chapter before">${ic('back')}</button><button type="button" class="jnav next" aria-label="Next chapter">${ic('next')}</button><div class="jdots" role="group" aria-label="All chapters">${list.map((c, i) => `<button type="button" class="${c.state}${i === here ? ' here' : ''}" data-j="${i}" aria-label="Chapter ${c.id}: ${esc(c.title)}, ${SAY[c.state](c.id)}">${c.id}</button>`).join('')}</div>`;
   const tags = $$('.jtag', host), card = $('.jcard', host); let now = here;
@@ -52,7 +52,7 @@ function journey(host, o) {
   }
   host.addEventListener('click', e => { const b = e.target.closest('[data-j],.jnav,[data-home]'); if (!b || !trip) return; trip.to(b.dataset.j !== undefined ? +b.dataset.j : b.dataset.home !== undefined ? here : now + (b.classList.contains('next') ? 1 : -1)); }); host.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k && trip) { e.preventDefault(); trip.to(now + k); } });
   const begin = () => { if (dead || trip || !host.isConnected) return; trip = window.Journey && Journey.mount($('.jgl', host), { calm: Fx.calm(), at: here, list, focus: show, open: i => go('chapter-' + (i + 1)), tag: (i, s, x = 0, y = 0, near = 0) => { const t = tags[i]; s *= 1 - .96 * near; if (s < .47 && near < .5 || s < .06) { if (t.style.visibility !== 'hidden') t.style.visibility = 'hidden'; return; } t.style.visibility = 'visible'; t.style.opacity = Math.min(1, s * 1.5).toFixed(2); t.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-100%) scale(${(.62 + s * .38).toFixed(3)})`; t.style.zIndex = 20 - i + (near > .5 ? 20 : 0); } }); if (!trip) flat(); };
-  show(here); const ready = () => { if (!window.IntersectionObserver) return begin(); io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); begin(); } }, { rootMargin: '500px' }); io.observe(host); }; if (window.Journey) ready(); else addEventListener('load', ready, { once: true });
+  show(here); const ready = () => { if (!window.IntersectionObserver) return begin(); io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); begin(); } }, { rootMargin: '500px' }); io.observe(host); }; Fx.load3D().then(ready, () => { if (!dead) flat(); });
   return () => { dead = true; if (io) io.disconnect(); if (trip) trip.stop(); trip = null; };
 }
 
@@ -70,12 +70,12 @@ function home() {
     <section class="sec trip"><div class="wrap"><h2 data-in-view>Your journey from one bit to a counter</h2><p class="lead" data-in-view>Sixteen islands on one track. Pass a chapter test with 80%, its island lights up, and the track goes on.</p></div><div id="trip"></div></section>
     <section class="wrap sec two"><div class="block blue" data-in-view><h2>Homework done?</h2><p>Put in the question, your groups and your answer. You see the first step that is wrong, and why.</p>${link('check', 'Check my work')}</div><div class="block" data-in-view><h2>Puzzle of the day</h2><p>${esc(C.daily(C.day()).name)}. Everyone gets the same map today.</p>${link('daily', S().daily[C.day()] ? 'See the puzzle' : 'Solve it', 'go')}</div></section><footer class="wrap foot">Created by <b>Sukruth A C</b>. Contributor: <a href="https://github.com/Bhajanth13" target="_blank" rel="noopener">Bhajanth13</a>. © 2026</footer>`;
   const H = $('.gl3'), say = $('.says p'), rule = (on, res) => { say.innerHTML = `<b class="t">Y = ${res.constant !== null ? res.constant : res.answers[0].map((g, i) => `<span class="term" style="--c:${D.colour(i)}">${esc(L.term(g, 4))}</span>`).join(' + ')}</b>`; };
-  const calm = Fx.calm(), pill = $('.says'), begin = () => { if (!H.isConnected || stage3) return; stage3 = window.Scene3D && window.GL && Scene3D.mount(H, { calm, area: $('.view'), scene: i => pill.classList.toggle('on', i === 3), change: (res, on) => rule(on, res) }); if (stage3) seen(); else flat(); };
+  const calm = Fx.calm(), pill = $('.says'), begin = () => { if (!H.isConnected || stage3) return; stage3 = window.Scene3D && window.GL && Scene3D.mount(H, { calm, area: $('.view'), room: () => { const t = $('.htext', main).getBoundingClientRect().height, v = H.clientHeight; return innerWidth > 760 ? null : [66, Math.max(150, v - 66 - t - 108)]; }, scene: i => pill.classList.toggle('on', i === 3), change: (res, on) => rule(on, res) }); if (stage3) seen(); else flat(); };
   /* Without 3D the same map is drawn flat. */
   function flat() { H.className = 'flat3'; pill.classList.add('on'); let on = [0, 2, 5, 7, 8, 10, 13, 15]; const draw = () => { const q = L.solve(4, on, []); D.paint(H, { n: 4, on, tap: true, groups: q.constant === null ? q.answers[0].map(g => ({ cells: g.cells })) : [] }); rule(on, q); }, tap = e => { const g = e.target.closest('[data-cell]'); if (!g || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); const c = +g.dataset.cell; on = on.includes(c) ? on.filter(x => x !== c) : [...on, c]; draw(); }; H.onclick = tap; H.onkeydown = tap; draw(); }
   /* Each part of the tour asks for its own scene. The movement itself never depends on the scrolling. */
   const panes = $$('[data-scene]'); let part = 0; const seen = () => { if (stage3) stage3.go(part); }, tour = new IntersectionObserver(es => { es.forEach(e => { e.target._r = e.intersectionRatio; }); const best = panes.reduce((a, b) => (b._r || 0) > (a._r || 0) ? b : a), i = +best.dataset.scene; if (i !== part) { part = i; seen(); } panes.forEach(x => x.classList.toggle('shown', x === best)); }, { threshold: [0, .2, .4, .5, .6, .8, 1] }); panes.forEach(x => tour.observe(x));
-  if (window.Scene3D) begin(); else addEventListener('load', begin, { once: true });
+  requestAnimationFrame(() => setTimeout(() => Fx.load3D().then(begin, () => { if (H.isConnected) flat(); })));
   const stopRun = connected($('.connect')), stopTrip = journey($('#trip'), { wide: true }); Missions.play(main); Fx.reveal(main); leave = () => { tour.disconnect(); if (stage3) stage3.stop(); stage3 = null; stopRun(); stopTrip(); };
 }
 /* A map, a rule and a circuit that always show the same case. It plays by itself until somebody touches it. */
@@ -136,7 +136,7 @@ function ask(q, o) {
   function end(right, r) {
     over = true; const path = o.free ? right ? 'quick' : 'lost' : C.record(q, first || { right, secs: secs(), hints }), fine = !first && right; A.lock(right);
     st.say(right ? 'good' : 'bad', `<b>${right ? first ? 'Right this time.' : praise[Math.floor(Math.random() * praise.length)] : 'The answer is'}</b> ${right ? '' : Quiz.answerLine(q)}${!right && r.say ? `<p>${fmt(r.say)}</p>` : ''}${explained(q, A)}`);
-    $('.sfoot', main).insertAdjacentHTML('beforeend', Fx.bit(right ? 'cheer' : 'think', 84)); if (right) Fx.burst($('.sfoot .bit', main), { count: first ? 8 : 18, far: 90 }); const [b] = st.buttons([{ label: 'Continue', go: true, do: () => o.done(path, fine) }]); b.focus({ preventScroll: true });
+    $('.sfoot', main).insertAdjacentHTML('beforeend', Fx.bit(right ? 'cheer' : 'think', 84)); Fx.buzz(right ? 14 : [18, 60, 18]); if (right) Fx.burst($('.sfoot .bit', main), { count: first ? 8 : 18, far: 90 }); const [b] = st.buttons([{ label: 'Continue', go: true, do: () => o.done(path, fine) }]); b.focus({ preventScroll: true });
   }
   bar(); if (A.focus && innerWidth > 800) A.focus();
 }

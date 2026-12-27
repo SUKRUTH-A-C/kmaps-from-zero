@@ -23,7 +23,7 @@ Download the files and open `index.html` in a browser. There is nothing to insta
 | Path | What it does |
 | --- | --- |
 | `index.html` | The page |
-| `css/` | Fonts, the look, and the mission scenes |
+| `css/`, `fonts/` | The look, the phone design, the mission scenes, and the fonts |
 | `js/content.js` | The text of the course |
 | `js/logic.js` | Solving and checking K-maps |
 | `js/course.js` | Tests, the 80% rule, pace and reviews |
