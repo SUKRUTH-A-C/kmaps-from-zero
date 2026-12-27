@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-maps from zero</title>
+<meta name="description" content="Learn K-maps from the first bit to six letters, build real machines, and solve any K-map step by step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304060e'/%3E%3Crect x='5' y='5' width='10' height='10' rx='3' fill='%2322d8ff'/%3E%3Crect x='17' y='5' width='10' height='10' rx='3' fill='%2322d8ff'/%3E%3Crect x='5' y='17' width='10' height='10' rx='3' fill='%231a2747'/%3E%3Crect x='17' y='17' width='10' height='10' rx='3' fill='%231a2747'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/scenes.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="half" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" class="s1"/><stop offset=".5" class="s2"/></linearGradient><radialGradient id="glow"><stop offset=".2" class="gs1"/><stop offset="1" class="gs2"/></radialGradient></defs></svg>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="3" width="13" height="13" rx="4" class="on"/><rect x="18" y="3" width="13" height="13" rx="4" class="on"/><rect x="3" y="18" width="13" height="13" rx="4"/><rect x="18" y="18" width="13" height="13" rx="4"/><rect x="0" y="0" width="34" height="19" rx="7" class="ring"/></svg><span>K-maps from zero</span></a>
+  <nav aria-label="Main"><a href="#learn">Learn</a><a href="#missions">Missions</a><a href="#calculator">Calculator</a></nav>
+  <button type="button" class="icon" id="open-look" aria-label="Switch between dark and light"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M18.700 5.300L17 7M7 17l-1.700 1.700"/></svg></button>
+  <button type="button" class="icon" id="open-set" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.6"/><circle cx="10" cy="17" r="2.6"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<nav class="dock" aria-label="Main">
+  <a href="#learn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500c3-1.400 6-1.400 8 .3 2-1.700 5-1.700 8-.3V19c-3-1.400-6-1.400-8 .3-2-1.700-5-1.700-8-.3zM12 5.800v13.500"/></svg>Learn</a>
+  <a href="#missions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.500h6L10 21l8-10.500h-6z"/></svg>Missions</a>
+  <a href="#calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Solve</a>
+  <a href="#practice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 6.500v11M17 6.500v11M20 9v6M7 12h10"/></svg>Practice</a>
+</nav>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status"></div>
+<noscript><p class="wrap">This site needs JavaScript. Please switch it on in your browser.</p></noscript>
+<script src="js/content.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/circuit.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/play.js"></script>
+<script src="js/make.js"></script>
+<script src="js/algebra.js"></script>
+<script src="js/laws.js"></script>
+<script src="js/course.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/vendor/three.js" defer></script>
+<script src="js/gl.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/journey.js" defer></script>
+<script src="js/app.js"></script>
+</body>
+</html>
