@@ -102,6 +102,11 @@ main{padding-bottom:90px;min-height:70vh}
 .hacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.7em}.hacts .btn{min-height:58px;padding-inline:1.5em;font-size:1.08rem;border-radius:18px}
 .hero-bit{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}.bubble{position:relative;margin:0 0 34px!important;padding:.5em 1em;border-radius:16px 16px 16px 4px;background:var(--raise);font-size:1rem!important;font-weight:500}
 
+/* The app */
+.get{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px 0 11px;margin:0 2px 3px;border:0;border-radius:13px;background:var(--go);box-shadow:0 3px 0 var(--go-side);color:#fff;font-weight:600;font-size:.93rem}.get:active{transform:translateY(3px);box-shadow:none}
+.appcard{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px;cursor:pointer}.appcard>div{flex:1}.appcard img,.getapp img{border-radius:22%;flex:none}.getapp{display:flex;align-items:center;gap:16px}
+.isteps{list-style:none;padding:0;max-width:none}.isteps li{display:flex;gap:14px;align-items:center;padding:11px 0;margin:0;border-top:1.5px solid var(--line)}.isteps i{display:grid;place-items:center;flex:none;width:34px;height:32px;border-radius:10px;background:var(--lit);box-shadow:0 4px 0 var(--lit-side);color:var(--on-lit);font-style:normal;font-weight:700}.isteps .ic{vertical-align:-5px;margin-inline:2px}
+
 /* The journey in 3D */
 .journey{position:relative;height:clamp(500px,calc(100vh - 262px),760px);height:clamp(500px,calc(100svh - 262px),760px);margin-top:20px;border-radius:36px;border:2px solid var(--line);background:var(--sky);overflow:hidden;contain:layout paint;user-select:none;-webkit-user-select:none}
 .journey.wide{height:clamp(560px,92vh,900px);margin-top:30px;border-radius:0;border-inline:0}

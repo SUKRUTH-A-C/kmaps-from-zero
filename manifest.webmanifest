@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "K-maps from zero",
+  "short_name": "K-maps",
+  "description": "Learn K-maps from the first bit to six letters, build real machines, and solve any K-map step by step.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04060e",
+  "theme_color": "#04060e",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "icons/screen-home.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "The K-map machine" },
+    { "src": "icons/screen-course.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "The course journey" },
+    { "src": "icons/screen-solve.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "The calculator" }
+  ],
+  "shortcuts": [
+    { "name": "Solve a K-map", "url": "./#calculator", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Continue learning", "url": "./#learn", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Daily puzzle", "url": "./#daily", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

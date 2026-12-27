@@ -14,6 +14,10 @@ Created by **Sukruth A C**.
 - **Missions:** turn six stories from real life into machines that work.
 - **Practice, timed exam, daily puzzle and report card.**
 
+## Install it as an app
+
+Open the site and press **Install app**. On an iPhone, use Share and then **Add to Home Screen**. The app works without internet.
+
 ## Run it on your computer
 
 Download the files and open `index.html` in a browser. There is nothing to install.
@@ -31,6 +35,7 @@ Download the files and open `index.html` in a browser. There is nothing to insta
 | `js/missions.js` | The missions |
 | `js/board.js` | The 3D map of the calculator |
 | `js/scene.js`, `js/journey.js` | The 3D machine and the 3D journey |
+| `js/install.js`, `sw.js`, `manifest.webmanifest` | The installable app and its offline copy |
 | `js/app.js` | The pages |
 
 Progress is saved only in the visitor's own browser.

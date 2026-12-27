@@ -7,6 +7,8 @@
   .top{padding-top:env(safe-area-inset-top)}.top .wrap{min-height:56px}.logo{font-size:.92rem}.logo svg{width:32px;height:32px}
   h1{font-size:clamp(1.3rem,1.02rem + 1.9vw,1.75rem)}
 
+  .get{min-height:38px;padding:0 11px 0 9px;font-size:.87rem}.appcard{flex-wrap:wrap;gap:14px}.appcard img{width:64px;height:64px}.appcard>div{flex:1 1 180px}.appcard .btn{width:100%}
+
   /* The bar at the bottom floats like a piece of glass */
   .dock{inset:auto max(10px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));padding:6px;gap:4px;border:1.5px solid color-mix(in srgb,var(--link) 34%,transparent);border-radius:26px;background:var(--glass);box-shadow:0 12px 34px rgb(0 0 0/.42)}
   .dock a{padding:7px 2px 6px;border-radius:20px;transition:background .2s,color .2s,transform .12s}.dock a:active{transform:scale(.93)}.dock a[aria-current]{box-shadow:0 4px 18px color-mix(in srgb,var(--glow) 50%,transparent)}
@@ -62,6 +64,7 @@
   .steps4{gap:4px}.steps4 li{padding:.4em .62em;font-size:.82rem}.macts .btn{flex:1 1 auto}
   .chtitle{gap:14px}.tilebig{width:62px;height:58px;font-size:1.3rem;border-radius:17px}.testbox{padding:18px}.testbox .btn{flex:1}
 }
+@media (max-width:385px){.get span{display:none}.get{padding:0 10px}}
 @media (max-width:360px){
   body{font-size:15.5px}.hero-bit{display:none}.dock a{font-size:.74rem}.logo{font-size:.84rem}.cin .tools .seg button{min-width:32px}.cin .tools .btn.quiet{font-size:.86rem;padding-inline:.35em}.cin .tools .icon{width:33px}
 }
@@ -79,6 +82,6 @@
 }
 /* Small phones held sideways use the menu at the top, so the bar at the bottom takes no height */
 @media (max-height:520px) and (min-width:561px) and (max-width:760px){
-  .dock{display:none}.top nav{display:flex}.top nav a{padding:0 .8em}.logo span{display:none}main{padding-bottom:40px}.pane3,.pane3:first-child{align-items:center;padding-bottom:0}.sub{position:static}#toast{bottom:16px}.floatans{bottom:12px}
+  .dock{display:none}.top nav{display:flex}.top nav a{padding:0 .8em}.logo span,.get span{display:none}main{padding-bottom:40px}.pane3,.pane3:first-child{align-items:center;padding-bottom:0}.sub{position:static}#toast{bottom:16px}.floatans{bottom:12px}
   .cout>.tabs{margin-inline:0;padding-inline:0}.chead .acts2{display:flex}
 }
