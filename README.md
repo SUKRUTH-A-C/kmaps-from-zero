@@ -29,6 +29,7 @@ Download the files and open `index.html` in a browser. There is nothing to insta
 | `js/course.js` | Tests, the 80% rule, pace and reviews |
 | `js/calc.js` | The calculator |
 | `js/missions.js` | The missions |
+| `js/board.js` | The 3D map of the calculator |
 | `js/scene.js`, `js/journey.js` | The 3D machine and the 3D journey |
 | `js/app.js` | The pages |
 

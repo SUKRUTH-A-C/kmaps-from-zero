@@ -9,7 +9,7 @@ const link = (href, t, cls) => `<a class="btn ${cls || ''}" href="#${href}">${t}
 
 const lightOut = matchMedia('(prefers-color-scheme:light)');
 function applySettings() {
-  const t = S().set.look, light = t === 'light' || (t === 'auto' && lightOut.matches); root.dataset.theme = light ? 'light' : 'dark'; root.classList.toggle('calm', !!S().set.calm); if (stage3) stage3.colours(); if (trip) trip.colours();
+  const t = S().set.look, light = t === 'light' || (t === 'auto' && lightOut.matches); root.dataset.theme = light ? 'light' : 'dark'; root.classList.toggle('calm', !!S().set.calm); if (stage3) stage3.colours(); if (trip) trip.colours(); Calc.colours();
 }
 let stage3 = null, trip = null; lightOut.addEventListener('change', () => applySettings());
 const status = n => C.passed(n) ? 'passed' : C.known(n) ? 'known' : C.open(n) ? 'open' : 'locked';

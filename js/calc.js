@@ -9,6 +9,7 @@ let st = null, past = [], future = [], way = 'tap', tab = 'steps', which = 0, so
 
 const names = () => st.names || L.LETTERS.slice(0, st.n), at = v => range(1 << st.n).filter(c => st.v[c] === v);
 const facts = () => { const on = at('1'), xs = at('X'), zeros = at('0'), res = L.solve(st.n, st.pos ? zeros : on, xs); return { on, xs, zeros, res }; };
+const drop = () => { if (view && view.stop) view.stop(); view = null; };
 function change(next, keep) { past.push(JSON.stringify(st)); if (past.length > 80) past.shift(); future = []; Object.assign(st, { example: false, src: '' }, next); if (names().includes(st.out)) st.out = ['Y', 'F', 'Q', 'G', 'H', 'Z', 'W'].find(x => !names().includes(x)); if (!keep) which = 0; store(); paint(); }
 function store() { C.S.solve = Object.assign({}, st); C.save(); }
 const cycle = c => { const v = st.v[c] === '0' ? '1' : st.v[c] === '1' ? 'X' : '0'; change({ v: st.v.slice(0, c) + v + st.v.slice(c + 1) }); };
@@ -20,13 +21,13 @@ function pieces(res, pos, k) { if (res.constant !== null) return `<b class="t">$
 const listText = (f, zeros) => `${st.out}(${names().join(', ')}) = ${zeros ? 'ΠM' : 'Σm'}(${(zeros ? f.zeros : f.on).join(', ')})${f.xs.length ? ` ${zeros ? '·' : '+'} ${zeros ? 'D' : 'd'}(${f.xs.join(', ')})` : ''}`;
 
 function open(host, at) {
-  if (at) tab = at;   root = host; st = C.S.solve && C.S.solve.v && C.S.solve.v.length === 1 << C.S.solve.n ? Object.assign(fresh(), C.S.solve) : fresh(); which = 0; solid = false; view = null; if (tab === 'try' && !at) tab = 'steps';
+  if (at) tab = at;   root = host; st = C.S.solve && C.S.solve.v && C.S.solve.v.length === 1 << C.S.solve.n ? Object.assign(fresh(), C.S.solve) : fresh(); which = 0; solid = !!C.S.set.solid; drop(); if (tab === 'try' && !at) tab = 'steps';
   host.innerHTML = `<div class="calc wrap"><section class="cin" aria-label="Your question"><h1>K-map calculator</h1><p class="lead" id="calc-note"></p>
     <div class="tools"><div class="seg" role="group" aria-label="Number of letters">${range(5).map(i => `<button type="button" data-n="${i + 2}">${i + 2}</button>`).join('')}<span>letters</span></div>
     <div class="acts2"><button type="button" class="icon" data-a="undo" aria-label="Undo">${ic('undo')}</button><button type="button" class="icon" data-a="redo" aria-label="Redo">${ic('redo')}</button><button type="button" class="btn quiet" data-a="clear">Clear</button><button type="button" class="btn quiet" data-a="more">Examples</button></div></div>
     <div class="tabs" role="tablist" aria-label="How to put it in">${[['tap', 'Tap the map'], ['list', 'Numbers'], ['rule', 'Rule'], ['table', 'Table']].map(([k, t]) => `<button type="button" role="tab" data-way="${k}">${t}</button>`).join('')}</div><div class="way"></div>
     <div class="board"><div class="mapbox"></div></div>
-    <div class="under"><div class="seg" role="group" aria-label="View"><button type="button" data-view="flat">Flat</button><button type="button" data-view="solid">3D</button></div><button type="button" class="btn quiet" data-a="fold">Fold it</button><button type="button" class="btn quiet" data-a="names">Rename letters</button>${U.framed ? '' : `<button type="button" class="btn quiet" data-a="image">Save picture</button>`}</div></section>
+    <div class="under"><div class="seg" role="group" aria-label="View"><button type="button" data-view="flat">Flat</button><button type="button" data-view="solid">3D</button></div><span class="turns" hidden><button type="button" class="btn quiet" data-a="stack">Stack layers</button><button type="button" class="btn quiet" data-a="above">From above</button><button type="button" class="btn quiet" data-a="reset">Reset view</button></span><button type="button" class="btn quiet" data-a="fold">Fold it</button><button type="button" class="btn quiet" data-a="names">Rename letters</button>${U.framed ? '' : `<button type="button" class="btn quiet" data-a="image">Save picture</button>`}</div></section>
     <section class="cout" aria-label="The solution"><div class="result" aria-live="polite"></div><div class="tabs" role="tablist" aria-label="The solution">${[['steps', 'Steps'], ['circuit', 'Live circuit'], ['try', 'Check my work'], ['algebra', 'Algebra'], ['qm', 'QM method'], ['code', 'Code']].map(([k, t]) => `<button type="button" role="tab" data-tab="${k}">${t}</button>`).join('')}</div><div class="pane"></div></section></div>`;
   host.onclick = click; host.onkeydown = e => { const g = e.target.closest('.mapbox [data-cell]'); if (g && !solid && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(+g.dataset.cell); } };
   host.onpointerover = e => { const t = e.target.closest('.result .term, .pane [data-g]'); const g = t ? +t.dataset.g : null; if (g !== focus) { focus = g; mapOnly(); } };
@@ -39,7 +40,7 @@ function click(e) {
   if (d.way) { way = d.way; wayPane(); return marks(); }
   if (d.tab) { tab = d.tab; clearInterval(tick); wayPane(); return paint(); }
   if (d.pr !== undefined) return send(+d.pr);
-  if (d.view) { solid = d.view === 'solid'; view = null; $('.mapbox', root).replaceWith(Object.assign(document.createElement('div'), { className: 'mapbox' })); marks(); return mapOnly(); }
+  if (d.view) { solid = d.view === 'solid'; C.S.set.solid = solid; C.save(); drop(); $('.mapbox', root).replaceWith(Object.assign(document.createElement('div'), { className: 'mapbox' })); marks(); return mapOnly(); }
   if (d.form) return change({ pos: d.form === 'pos', example: st.example });
   if (d.pick) { which = +d.pick; return paint(); }
   if (d.g !== undefined && b.classList.contains('term')) { focus = focus === +d.g ? null : +d.g; return mapOnly(); }
@@ -51,6 +52,9 @@ function click(e) {
     case 'clear': change({ v: '0'.repeat(1 << st.n) }); wayPane(); break;
     case 'more': U.dialog('Start from an example', `<div class="picks">${EXAMPLES.map((x, i) => `<button type="button" class="pickrow" data-do="${i}"><b>${esc(x[0])}</b><span>${x[1]} letters</span></button>`).join('')}<button type="button" class="pickrow" data-do="random"><b>Surprise me</b><span>${st.n} letters</span></button></div>`, { on: (k, _, dlg) => { dlg.close(); if (k === 'random') { const m = Make.mapFor(st.n, { xs: Math.random() < .3 && st.n > 2, easy: 1 }); change({ v: vec(st.n, m.on, m.xs) }); } else { const x = EXAMPLES[+k]; change({ n: x[1], v: vec(x[1], x[2], x[3]), names: null, pos: false }); } wayPane(); } }); break;
     case 'fold': foldDialog(); break;
+    case 'above': if (view) view.above(); break;
+    case 'reset': if (view) view.reset(); break;
+    case 'stack': C.S.set.stack = !C.S.set.stack; C.save(); if (view && view.stack) view.stack(C.S.set.stack); marks(); break;
     case 'names': rename(); break;
     case 'image': picture(); break;
     case 'copy': U.copy(`${st.out} = ${L.answerText(f.res, st.n, names(), st.pos, which)}`, 'Answer'); break;
@@ -80,11 +84,13 @@ function readRule() {
   const i = $('.rf input', root), text = i.value.replace(/^\s*\w+\s*=/, ''); if (!text.trim()) return err('Write a rule first, such as AB\' + C.'); const N = names(); let n = st.n, nm = st.names;
   try { if (!nm) { const top = Math.max(-1, ...L.lettersIn(L.parse(text, L.LETTERS)).map(x => typeof x === 'number' ? x : L.LETTERS.indexOf(x))); if (top >= n) n = top + 1; } const t = L.tableOf(L.parse(text, nm || L.LETTERS.slice(0, n)), n, nm || L.LETTERS.slice(0, n)); change({ n, v: t.join(''), src: text.trim() }); err(''); U.toast('The map is filled'); } catch (e) { err(e.message); }
 }
-function marks() { const on = (sel, f) => $$(sel, root).forEach(b => { const y = f(b.dataset); b.classList.toggle('on', y); b.getAttribute('role') === 'tab' ? b.setAttribute('aria-selected', y) : b.setAttribute('aria-pressed', y); }); on('[data-n]', d => +d.n === st.n); on('[data-way]', d => d.way === way); on('.cout > .tabs [data-tab]', d => d.tab === tab); on('[data-view]', d => (d.view === 'solid') === solid); $('.calc', root).classList.toggle('big2', st.n > 4); $('[data-a=undo]', root).disabled = !past.length; $('[data-a=redo]', root).disabled = !future.length; $('[data-a=fold]', root).hidden = st.n < 3 || st.n > 4; }
+function marks() { const on = (sel, f) => $$(sel, root).forEach(b => { const y = f(b.dataset); b.classList.toggle('on', y); b.getAttribute('role') === 'tab' ? b.setAttribute('aria-selected', y) : b.setAttribute('aria-pressed', y); }); on('[data-n]', d => +d.n === st.n); on('[data-way]', d => d.way === way); on('.cout > .tabs [data-tab]', d => d.tab === tab); on('[data-view]', d => (d.view === 'solid') === solid); $('.calc', root).classList.toggle('big2', st.n > 4); $('[data-a=undo]', root).disabled = !past.length; $('[data-a=redo]', root).disabled = !future.length; $('[data-a=fold]', root).hidden = st.n < 3 || st.n > 4; $('.turns', root).hidden = !solid; $('[data-a=stack]', root).hidden = st.n < 5; $('[data-a=stack]', root).textContent = C.S.set.stack ? 'Lay flat' : 'Stack layers'; }
 const groupsNow = f => tab === 'try' || f.res.constant !== null ? [] : f.res.answers[which].map((g, i) => ({ cells: g.cells, color: i, dim: focus !== null && focus !== i }));
+let o3 = null;
 function mapOnly() {
-  const f = facts(), B = $('.mapbox', root), o = { n: st.n, on: f.on, xs: f.xs, names: names(), groups: groupsNow(f), probe: tab === 'circuit' && live ? probe : undefined }; if (tab === 'try') focus = null;
-  if (solid) { if (!view) view = D.solidView(B, () => Object.assign({}, o, view ? view.now : {}), c => tap(c)); view.now = o; view.paint(); return; }
+  const f = facts(), B = $('.mapbox', root), o = { n: st.n, on: f.on, xs: f.xs, names: names(), groups: groupsNow(f), probe: tab === 'circuit' && live ? probe : undefined }; o3 = o; if (tab === 'try') focus = null;
+  if (solid && !window.Board3D && document.readyState !== 'complete') { addEventListener('load', () => { if (root && root.isConnected && solid && !view) { B.replaceWith(Object.assign(document.createElement('div'), { className: 'mapbox' })); mapOnly(); } }, { once: true }); D.paint(B, Object.assign({}, o, { tap: true })); return; }
+  if (solid) { if (!view) view = window.Board3D && Board3D.mount(B, () => o3 || o, c => tap(c), { calm: Fx.calm(), stacked: C.S.set.stack }); if (view && view.picture) { o3 = o; view.paint(); return; } if (!view) view = D.solidView(B, () => Object.assign({}, o, view ? view.now : {}), c => tap(c)); view.now = o; view.paint(); return; }
   D.paint(B, Object.assign(o, { tap: true }));
 }
 function paint() {
@@ -164,9 +170,10 @@ function rename() {
 }
 /* Turns the map into a picture file, with its colours written into it. */
 function picture() {
+  if (view && view.picture) { const css = getComputedStyle(document.documentElement), m = view.picture(css.getPropertyValue('--bg')), c = document.createElement('canvas'), k = m.width / 700, x = c.getContext('2d'), f = facts(); c.width = m.width; c.height = m.height + 70 * k; x.fillStyle = css.getPropertyValue('--bg'); x.fillRect(0, 0, c.width, c.height); x.drawImage(m, 0, 0); x.fillStyle = css.getPropertyValue('--ink'); x.font = `600 ${26 * k}px Lexend, sans-serif`; x.textAlign = 'center'; x.fillText(`${st.out} = ${L.answerText(f.res, st.n, names(), st.pos, which)}`, c.width / 2, m.height + 40 * k, c.width - 30 * k); return c.toBlob(z => U.save('kmap-3d.png', z)); }
   const svg = $('.mapbox svg', root), copy = svg.cloneNode(true), a = [svg, ...svg.querySelectorAll('*')], b = [copy, ...copy.querySelectorAll('*')], css = getComputedStyle(document.documentElement);
   a.forEach((x, i) => { const c = getComputedStyle(x); ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'font-size', 'font-weight', 'text-anchor', 'opacity'].forEach(p => { let v = c.getPropertyValue(p); if (/url/.test(v)) { if (p !== 'fill') return; if (x.classList.contains('halo')) { b[i].style.display = 'none'; return; } v = css.getPropertyValue('--pale'); } b[i].style.setProperty(p, v); }); b[i].style.fontFamily = 'Lexend, Arial, sans-serif'; });
   const box = svg.viewBox.baseVal, k = 3; copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); copy.setAttribute('width', box.width * k); copy.setAttribute('height', box.height * k); const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = (box.width + 24) * k; c.height = (box.height + 60) * k; const x = c.getContext('2d'); x.fillStyle = css.getPropertyValue('--bg'); x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 12 * k, 12 * k); x.fillStyle = css.getPropertyValue('--ink'); x.font = `600 ${17 * k}px Lexend, sans-serif`; x.textAlign = 'center'; const f = facts(); x.fillText(`${st.out} = ${L.answerText(f.res, st.n, names(), st.pos, which)}`, c.width / 2, (box.height + 42) * k, c.width - 20 * k); c.toBlob(z => U.save('kmap.png', z)); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
 }
-window.Calc = { open, redraw: () => { if (root && root.querySelector('.mapbox')) paint(); }, stop: () => clearInterval(tick), use(q) { C.S.solve = { n: q.vars, v: vec(q.vars, q.ones, q.xs), names: null, out: 'Y', pos: q.form === 'pos', example: false }; C.save(); }, letterTable };
+window.Calc = { open, redraw: () => { if (root && root.querySelector('.mapbox')) paint(); }, stop: () => { clearInterval(tick); drop(); }, colours: () => { if (view && view.colours) view.colours(); }, use(q) { C.S.solve = { n: q.vars, v: vec(q.vars, q.ones, q.xs), names: null, out: 'Y', pos: q.form === 'pos', example: false }; C.save(); }, letterTable };
 })();

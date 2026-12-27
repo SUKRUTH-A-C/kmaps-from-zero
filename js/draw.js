@@ -105,7 +105,7 @@ function solid(o, turn, tilt, lift) {
 }
 /* Puts a 3D map in `host`. Dragging turns it. */
 function solidView(host, get, onTap) {
-  const start = () => get().n > 4 ? [-.36, .78, 262] : [-.42, .92, 0]; let [turn, tilt, lift] = start(), n0 = get().n, from = null, moved = false;
+  const start = () => get().n > 4 ? [-.2, .8, 262] : [0, 1.02, 0]; let [turn, tilt, lift] = start(), n0 = get().n, from = null, moved = false;
   const paint = () => { if (get().n !== n0) { n0 = get().n; [turn, tilt, lift] = start(); } host.innerHTML = solid(Object.assign({ tap: !!onTap }, get()), turn, tilt, lift); };
   host.classList.add('turn');
   const down = e => { from = [e.clientX, e.clientY, turn, tilt]; moved = false; }, move = e => {
