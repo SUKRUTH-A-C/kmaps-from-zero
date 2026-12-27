@@ -38,6 +38,9 @@ Progress is saved only in the visitor's own browser.
 
 This site uses [three.js](https://threejs.org) (MIT) and the fonts Lexend, Unbounded and JetBrains Mono (SIL Open Font License). The licence texts are in `licenses/`.
 
-## Owner
+## People
 
-Created and owned by Sukruth A C. © 2026 Sukruth A C.
+- **Creator and owner:** Sukruth A C ([SUKRUTH-A-C](https://github.com/SUKRUTH-A-C))
+- **Contributor:** [Bhajanth13](https://github.com/Bhajanth13)
+
+© 2026 Sukruth A C
