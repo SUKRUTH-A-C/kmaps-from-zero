@@ -22,6 +22,12 @@ function loops(cells, m, n) {
 }
 const labels = (bits, k) => bits > 1 ? bin(GRAY[k], 2) : String(k);
 
+/* The map in words, for people who listen to it. */
+function spoken(o) {
+  const cells = a => `${a.length === 1 ? 'cell' : 'cells'} ${L.list(a)}`, on = o.on || [], xs = o.xs || [], G = (o.groups || []).filter(g => !g.dash); if (o.values === false) return `K-map with ${o.n} letters. The cells show their numbers.${o.sel && o.sel.length ? ` You chose ${cells(o.sel)}.` : ''}`;
+  return `K-map with ${o.n} letters. ${on.length === 1 << o.n ? 'Every cell is 1' : on.length ? `1s in ${cells(on)}` : 'No 1s'}.${xs.length ? ` Xs in ${cells(xs)}.` : ''}${G.map((g, i) => ` ${G.length > 1 ? `Group ${i + 1}` : 'The group'}: ${cells(g.cells)}.`).join('')}`;
+}
+
 /* ---------- The flat map ----------
    o: n, on, xs, groups [{cells, color, dash}], names, hl {cell: 'me'|'near'|'far'}, sel [cells],
    tap, zeros, numbers, values, title */
@@ -54,7 +60,7 @@ function map(o) {
     out += `<g transform="translate(${m % across * (W + gx)},${Math.floor(m / across) * (H + gy)})">${g}</g></g></g>`;
   });
   const w = across * W + (across - 1) * gx, h = down * H + (down - 1) * gy;
-  return `<svg class="kmap${o.tap ? ' tap' : ''} v${n}" viewBox="0 0 ${w} ${h}" style="--w:${w}" ${o.tap ? 'role="group"' : 'role="img"'} aria-label="${esc(o.label || `K-map with ${n} letters. 1s in ${[...on].join(', ') || 'no cells'}`)}">${out}</svg>`;
+  return `<svg class="kmap${o.tap ? ' tap' : ''} v${n}" viewBox="0 0 ${w} ${h}" style="--w:${w}" ${o.tap ? 'role="group"' : 'role="img"'} aria-label="${esc(o.label || spoken(o))}">${out}</svg>`;
 }
 
 /* Draws a map in `host` again. Only cells and groups that are new get their little animation. */

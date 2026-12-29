@@ -108,7 +108,7 @@ const partsFor = id => { if (PANELS[id]) return [[panel, PANELS[id]]]; const o =
 function mount(host, id, k, done) {
   const [make, spec] = partsFor(id)[k || 0]; let g = 0; const goals = spec.goals.map(x => ({ say: x[0], test: x[1] }));
   host.innerHTML = '<div class="play"><div class="task" role="status"></div><div class="toy"></div></div>'; const task = $('.task', host);
-  const show = ok => { task.innerHTML = g < goals.length ? `${ok ? `<i class="ok">${ic('check')}</i>` : ''}<b>${ok ? 'Good. ' : 'Your turn: '}</b>${esc(goals[g].say)}` : `<i class="ok">${ic('check')}</i><b>Done.</b> You can go on, or keep playing.`; task.classList.toggle('all', g >= goals.length); };
+  const show = ok => { task.innerHTML = g < goals.length ? `${ok ? `<i class="ok">${ic('check')}</i>` : ''}<b>${ok ? 'Good. ' : 'Your turn: '}</b>${esc(goals[g].say)}` : `<i class="ok">${ic('check')}</i><b>Done.</b> You can go on, or keep playing.`; task.classList.toggle('all', g >= goals.length); if (ok) Guide.also(task); };
   const tick = test => { if (g < goals.length && test(goals[g].test)) { g++; show(true); Fx.burst($('.ok', task), { count: g >= goals.length ? 26 : 10, far: g >= goals.length ? 130 : 54 }); if (g >= goals.length && done) done(); } };
   show(false); return make($('.toy', host), spec, tick);
 }

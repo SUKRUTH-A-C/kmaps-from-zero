@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/scenes.css">
 <link rel="stylesheet" href="css/phone.css">
+<link rel="stylesheet" href="css/guide.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -34,9 +35,13 @@
 <nav class="dock" aria-label="Main">
   <a href="#learn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500c3-1.400 6-1.400 8 .3 2-1.700 5-1.700 8-.3V19c-3-1.400-6-1.400-8 .3-2-1.700-5-1.700-8-.3zM12 5.800v13.500"/></svg>Learn</a>
   <a href="#missions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.500h6L10 21l8-10.500h-6z"/></svg>Missions</a>
+  <button type="button" class="dbit" data-bit aria-label="Ask Bit: search and help">Ask Bit</button>
   <a href="#calculator"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Solve</a>
   <a href="#practice"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 6.500v11M17 6.500v11M20 9v6M7 12h10"/></svg>Practice</a>
 </nav>
+<div class="helper"><p id="hello">Lost, or looking for a word? Tap me.</p><button type="button" class="hread" data-read aria-label="Read this aloud"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4zM15.500 9a4.200 4.200 0 010 6M18 6.300a8 8 0 010 11.400"/></svg></button><button type="button" class="hbit" data-bit aria-label="Ask Bit: search and help"></button></div>
+<div id="reading" hidden><p></p><button type="button" class="icon" data-read aria-label="Stop reading"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500h11v11h-11z"/></svg></button></div>
+<dialog id="guide" aria-label="Bit, your guide"></dialog>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status"></div>
 <noscript><p class="wrap">This site needs JavaScript. Please switch it on in your browser.</p></noscript>
@@ -55,6 +60,9 @@
 <script src="js/install.js" defer></script>
 <script src="js/missions.js" defer></script>
 <script src="js/calc.js" defer></script>
+<script src="js/say.js" defer></script>
+<script src="js/find.js" defer></script>
+<script src="js/guide.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 'use strict';
 const KEY = 'kmaps-from-zero', PASS = 80, C = root.CONTENT, M = root.Make, CH = C.chapters, LAST = CH.length;
 const LESSONS = CH.flatMap(c => c.lessons), lesson = id => LESSONS.find(l => l.id === id), chapterOf = id => +String(id).split('.')[0], chapter = n => CH[n - 1];
-const blank = () => ({ v: 1, start: 1, begun: false, done: {}, tests: {}, speed: [], answers: [], review: {}, daily: {}, used: [], where: null, name: '', solve: null, missions: {}, set: { look: 'dark', amount: 'auto', calm: false } });
+const blank = () => ({ v: 1, start: 1, begun: false, done: {}, tests: {}, speed: [], answers: [], review: {}, daily: {}, used: [], where: null, name: '', solve: null, missions: {}, set: { look: 'dark', amount: 'auto', calm: false, read: false, rate: '1', met: false } });
 let S = blank();
 function load(o) { const b = blank(); S = o && o.v === 1 ? Object.assign(b, o, { set: Object.assign(b.set, o.set) }) : b; }
 try { load(JSON.parse(root.localStorage.getItem(KEY))); } catch (_) { /* nothing saved, or saving is blocked */ }
