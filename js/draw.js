@@ -72,7 +72,7 @@ function paint(host, o) {
 }
 
 /* ---------- The 3D map ----------
-   Every cell is a block: tall for 1, half for X, flat for 0. Five and six letters are drawn as floors. */
+   Every cell is a block: tall for 1, half for X, flat for 0. Five letters are drawn as floors. */
 function solid(o, turn, tilt, lift) {
   const n = o.n, s = L.shape(n), R = 1 << s.rowBits, C = 1 << s.colBits, on = new Set(o.on), xs = new Set(o.xs), names = o.names || L.LETTERS, W = C * P, H = R * P, two = n === 6;
   const ca = Math.cos(turn), sa = Math.sin(turn), st = Math.sin(tilt), ct = Math.cos(tilt), midX = two ? W + 65 : W / 2, floors = n > 4 ? 2 : 1;

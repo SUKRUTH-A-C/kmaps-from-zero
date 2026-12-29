@@ -1,5 +1,5 @@
-/* The 3D map of the calculator, for 2 to 6 letters. A 1 stands tall and shines, an X is half lit, a 0 is low.
-   Groups are coloured glass with a neon rim. Maps with 5 and 6 letters lie side by side or stand in layers. */
+/* The 3D map of the calculator, for 2 to 5 letters. A 1 stands tall and shines, an X is half lit, a 0 is low.
+   Groups are coloured glass with a neon rim. Maps with 5 letters lie side by side or stand in layers. */
 (function () {
 'use strict';
 const L = Logic, { range, GRAY, bin } = L, TAU = Math.PI * 2, HIGH = { 0: .24, X: .42, 1: .66 }, OVER = .36;

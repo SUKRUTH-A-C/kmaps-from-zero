@@ -1,6 +1,6 @@
 # K-maps from zero
 
-A website that teaches Karnaugh maps from the first bit to six letters, and solves any K-map step by step.
+A website that teaches Karnaugh maps from the first bit to five letters, and solves any K-map step by step.
 
 Created by **Sukruth A C**.
 
@@ -8,8 +8,8 @@ Created by **Sukruth A C**.
 
 ## What is in it
 
-- **Course:** 16 chapters with 128 short lessons, all of them open. The course suggests an order, and the page **All lessons** lets you pick any lesson you like. Each chapter ends with a test, and 80% passes it. A short level check finds a good place to start, and the amount of practice follows the learner's own pace.
-- **Calculator:** maps with 2 to 6 letters, don't cares, SOP and POS, a live circuit, algebra step by step, the Quine-McCluskey method, and Verilog and VHDL code.
+- **Course:** 15 chapters with 121 short lessons, all of them open. The course suggests an order, and the page **All lessons** lets you pick any lesson you like. Each chapter ends with a test, and 80% passes it. A short level check finds a good place to start, and the amount of practice follows the learner's own pace.
+- **Calculator:** maps with 2 to 5 letters, don't cares, SOP and POS, a live circuit, algebra step by step, the Quine-McCluskey method, and Verilog and VHDL code.
 - **Check my work:** enter your groups and your answer, and see the first step that is wrong.
 - **Missions:** turn six stories from real life into machines that work.
 - **Ask Bit:** tap the robot to search every word, lesson and page, to get help with the page you are on, and to go anywhere. The loudspeaker reads questions, tasks, tables and maps aloud, with a recorded voice.

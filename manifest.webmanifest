@@ -2,7 +2,7 @@
   "id": "./",
   "name": "K-maps from zero",
   "short_name": "K-maps",
-  "description": "Learn K-maps from the first bit to six letters, build real machines, and solve any K-map step by step.",
+  "description": "Learn K-maps from the first bit to five letters, build real machines, and solve any K-map step by step.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

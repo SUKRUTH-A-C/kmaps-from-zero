@@ -4,9 +4,16 @@
 'use strict';
 const KEY = 'kmaps-from-zero', PASS = 80, C = root.CONTENT, M = root.Make, CH = C.chapters, LAST = CH.length;
 const LESSONS = CH.flatMap(c => c.lessons), lesson = id => LESSONS.find(l => l.id === id), chapterOf = id => +String(id).split('.')[0], chapter = n => CH[n - 1];
-const blank = () => ({ v: 1, start: 1, begun: false, done: {}, tests: {}, speed: [], answers: [], review: {}, daily: {}, used: [], where: null, name: '', solve: null, missions: {}, set: { look: 'dark', amount: 'auto', calm: false, read: false, rate: '1', met: false } });
+const blank = () => ({ v: 1, map: 2, start: 1, begun: false, done: {}, tests: {}, speed: [], answers: [], review: {}, daily: {}, used: [], where: null, name: '', solve: null, missions: {}, set: { look: 'dark', amount: 'auto', calm: false, read: false, rate: '1', met: false } });
 let S = blank();
-function load(o) { const b = blank(); S = o && o.v === 1 ? Object.assign(b, o, { set: Object.assign(b.set, o.set) }) : b; }
+/* Progress saved while there was a chapter 10 on six letters: that chapter is dropped, and 11 to 16 move down to 10 to 15. */
+function moveDown(o) {
+  const ch = n => +n > 10 ? +n - 1 : +n, gone = id => /^T?10[.-]/.test(id), id = s => String(s).replace(/^(T?)(1[1-6])(?=[.-])/, (m, t, n) => t + ch(n));
+  const ids = a => (a || []).filter(x => !gone(x)).map(id), byId = m => Object.fromEntries(Object.entries(m || {}).filter(([k]) => !gone(k)).map(([k, v]) => [id(k), v])), byCh = m => Object.fromEntries(Object.entries(m || {}).filter(([k]) => +k !== 10).map(([k, v]) => [ch(k), v]));
+  const tests = byCh(o.tests); Object.values(tests).forEach(t => { t.used = ids(t.used); if (t.last) t.last.weak = ids(t.last.weak); });
+  return Object.assign({}, o, { map: 2, start: ch(o.start || 1), done: byId(o.done), tests, review: byCh(o.review), used: ids(o.used), answers: (o.answers || []).filter(a => !gone(a.l)).map(a => Object.assign({}, a, { l: a.l ? id(a.l) : a.l })), where: o.where && !gone(o.where.id) ? { id: id(o.where.id), k: o.where.k } : null, solve: o.solve && o.solve.n > 5 ? null : o.solve });
+}
+function load(o) { if (o && o.v === 1 && !(o.map >= 2)) o = moveDown(o); const b = blank(); S = o && o.v === 1 ? Object.assign(b, o, { set: Object.assign(b.set, o.set) }) : b; }
 try { load(JSON.parse(root.localStorage.getItem(KEY))); } catch (_) { /* nothing saved, or saving is blocked */ }
 function save() { try { root.localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) { /* the site works without saving */ } }
 
@@ -25,7 +32,7 @@ const nextLesson = (n, after) => { const a = chapter(n).lessons, k = a.findIndex
 
 /* ---------- Learning speed ----------
    Time is always compared with the learner's own usual time, never with other people. */
-const NORMAL = { choice: 16, number: 20, shortText: 22, expression: 32, fillBlanks: 34, fillTable: 26, fillMap: 32, cellList: 36, qm: 200 }, MAPTIME = { 2: 35, 3: 50, 4: 75, 5: 120, 6: 170 };
+const NORMAL = { choice: 16, number: 20, shortText: 22, expression: 32, fillBlanks: 34, fillTable: 26, fillMap: 32, cellList: 36, qm: 200 }, MAPTIME = { 2: 35, 3: 50, 4: 75, 5: 120 };
 const normal = q => q.type === 'kmap' ? MAPTIME[q.vars] : NORMAL[q.type] || 30;
 const middle = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length ? s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 : 1; };
 const own = () => S.speed.length > 2 ? Math.min(2.5, Math.max(.5, middle(S.speed))) : 1;
@@ -84,7 +91,7 @@ function finishTest(n, marks) {
 /* ---------- Reviews on day 1, 3 and 7 ---------- */
 const GAP = [2, 4];
 const due = () => Object.keys(S.review).map(Number).filter(n => S.review[n].due && S.review[n].due <= day()).sort((a, b) => best(a) - best(b)).slice(0, 4);
-const reviewFor = n => { const ids = M.mix(chapter(n).lessons.map(l => l.id)), made = ids.filter(id => M.has(id) && !/^(9|10|11)\.[56]/.test(id)).slice(0, 3).map(id => M.make(id)); return made.length > 2 ? made : [...made, ...M.mix(chapter(n).test).slice(0, 3 - made.length)]; };
+const reviewFor = n => { const ids = M.mix(chapter(n).lessons.map(l => l.id)), made = ids.filter(id => M.has(id) && !/^(9|10)\.[56]/.test(id)).slice(0, 3).map(id => M.make(id)); return made.length > 2 ? made : [...made, ...M.mix(chapter(n).test).slice(0, 3 - made.length)]; };
 function finishReview(n, right) { const r = S.review[n]; if (!right) { r.step = 0; r.due = later(day(), 1); } else if (r.step >= 2) r.due = null; else { r.due = later(day(), GAP[r.step]); r.step++; } save(); }
 
 /* ---------- The level check ----------
