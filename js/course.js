@@ -1,4 +1,4 @@
-/* The rules of the course: what is open, how much practice someone needs,
+/* The rules of the course: what comes next, how much practice someone needs,
    tests with an 80% pass mark, and reviews. Progress is kept in this browser. */
 (function (root) {
 'use strict';
@@ -14,10 +14,10 @@ function save() { try { root.localStorage.setItem(KEY, JSON.stringify(S)); } cat
 const day = d => { d = d || new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const later = (s, k) => { const [y, m, d] = s.split('-').map(Number); return day(new Date(y, m - 1, d + k)); };
 
-/* ---------- What is open ----------
-   A chapter opens when the one before it is passed. The level check may place someone further on. */
+/* ---------- What comes next ----------
+   Every chapter is open. The course only suggests an order: the first chapter that is not passed comes next. The level check may place someone further on. */
 const best = n => S.tests[n] ? S.tests[n].best : 0;
-const passed = n => best(n) >= PASS, known = n => !passed(n) && n < S.start, open = n => n === 1 || n <= S.start || passed(n - 1) || (known(n - 1));
+const passed = n => best(n) >= PASS, known = n => !passed(n) && n < S.start, open = n => n >= 1 && n <= LAST;
 const current = () => { for (let n = S.start; n <= LAST; n++) if (!passed(n)) return n; return LAST; };
 const grade = p => p >= 100 ? 'A+' : p >= 90 ? 'A' : p >= 80 ? 'B' : 'Not yet';
 const lessonsDone = n => chapter(n).lessons.filter(l => S.done[l.id]).length;

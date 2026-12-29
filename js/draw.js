@@ -25,6 +25,7 @@ const labels = (bits, k) => bits > 1 ? bin(GRAY[k], 2) : String(k);
 /* The map in words, for people who listen to it. */
 function spoken(o) {
   const cells = a => `${a.length === 1 ? 'cell' : 'cells'} ${L.list(a)}`, on = o.on || [], xs = o.xs || [], G = (o.groups || []).filter(g => !g.dash); if (o.values === false) return `K-map with ${o.n} letters. The cells show their numbers.${o.sel && o.sel.length ? ` You chose ${cells(o.sel)}.` : ''}`;
+  if (G.length === 1 && !xs.length && G[0].cells.length === on.length && G[0].cells.every(c => on.includes(c))) return `K-map with ${o.n} letters. One group of 1s: ${cells(on)}.`;
   return `K-map with ${o.n} letters. ${on.length === 1 << o.n ? 'Every cell is 1' : on.length ? `1s in ${cells(on)}` : 'No 1s'}.${xs.length ? ` Xs in ${cells(xs)}.` : ''}${G.map((g, i) => ` ${G.length > 1 ? `Group ${i + 1}` : 'The group'}: ${cells(g.cells)}.`).join('')}`;
 }
 

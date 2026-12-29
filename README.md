@@ -8,11 +8,11 @@ Created by **Sukruth A C**.
 
 ## What is in it
 
-- **Course:** 16 chapters with 130 short lessons. Each chapter ends with a test, and 80% opens the next one. A short level check finds the right place to start, and the amount of practice follows the learner's own pace.
+- **Course:** 16 chapters with 128 short lessons, all of them open. The course suggests an order, and the page **All lessons** lets you pick any lesson you like. Each chapter ends with a test, and 80% passes it. A short level check finds a good place to start, and the amount of practice follows the learner's own pace.
 - **Calculator:** maps with 2 to 6 letters, don't cares, SOP and POS, a live circuit, algebra step by step, the Quine-McCluskey method, and Verilog and VHDL code.
 - **Check my work:** enter your groups and your answer, and see the first step that is wrong.
 - **Missions:** turn six stories from real life into machines that work.
-- **Ask Bit:** tap the robot to search every word, lesson and page, to get help with the page you are on, and to go anywhere. The loudspeaker reads questions, tasks, tables and maps aloud.
+- **Ask Bit:** tap the robot to search every word, lesson and page, to get help with the page you are on, and to go anywhere. The loudspeaker reads questions, tasks, tables and maps aloud, with a recorded voice.
 - **Practice, timed exam, daily puzzle and report card.**
 
 ## Install it as an app
@@ -39,6 +39,7 @@ Download the files and open `index.html` in a browser. There is nothing to insta
 | `js/guide.js` | Bit, the guide: the panel, the search bar and the loudspeaker |
 | `js/find.js` | The search, and the answers to common questions |
 | `js/say.js` | Turns rules, tables and maps into words and reads them aloud |
+| `voice/` | The recorded sentences, one small file each, and the list of them |
 | `js/install.js`, `sw.js`, `manifest.webmanifest` | The installable app and its offline copy |
 | `js/app.js` | The pages |
 
@@ -46,7 +47,7 @@ Progress is saved only in the visitor's own browser.
 
 ## Thanks
 
-This site uses [three.js](https://threejs.org) (MIT) and the fonts Lexend, Unbounded and JetBrains Mono (SIL Open Font License). The licence texts are in `licenses/`.
+This site uses [three.js](https://threejs.org) (MIT) and the fonts Lexend, Unbounded and JetBrains Mono (SIL Open Font License). The voice was recorded with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). The licence texts are in `licenses/`.
 
 ## People
 

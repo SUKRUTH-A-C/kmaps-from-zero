@@ -4,7 +4,7 @@
 'use strict';
 const U = UI, C = Course, { $, $$, esc, ic, fmt } = U, body = document.body, d = $('#guide'), bar = $('#reading');
 const set = () => C.S.set, href = id => 'lesson-' + id.replace('.', '-'), testing = () => body.classList.contains('testing'), touch = () => matchMedia('(pointer:coarse)').matches;
-const FAIL = { none: 'This browser has no voice. Try Chrome, Edge or Safari.', blocked: '' };
+const FAIL = { none: 'The voice could not be loaded. Please check the internet and try again.', blocked: '' };
 const talk = () => ({ rate: +set().rate || 1, fail: k => { if (FAIL[k]) U.toast(FAIL[k]); } });
 
 /* The two buttons at the top of every lesson, test and mission. */
@@ -28,7 +28,7 @@ Say.on((on, text) => {
 
 /* ---------- Where are we? ---------- */
 const TIPS = {
-  home: ['The front page', 'New here? Press Start learning. If you only want an answer, press Solve a K-map.'], learn: ['Your course', 'Each island is a chapter. Pass its test with 80%, and the next one opens.'], missions: ['Missions', 'Pick a story. You fill its table, group the map, and switch the machine on.'],
+  home: ['The front page', 'New here? Press Start learning. If you only want an answer, press Solve a K-map.'], learn: ['Your course', 'Each island is a chapter, and all of them are open. Pass a test with 80%, and its island lights up.'], lessons: ['All lessons', 'Every lesson of every chapter is open. Tap any of them to start.'], missions: ['Missions', 'Pick a story. You fill its table, group the map, and switch the machine on.'],
   calculator: ['The calculator', 'Tap a cell once for a 1 and twice for an X. The shortest answer appears by itself, and the tabs show every step.'], check: ['Check my work', 'Draw your groups on the map, type your answer, and press Check my work. You see the first step that is wrong.'], practice: ['Practice', 'Choose what to train and press Start. Nothing here counts for your grade.'],
   exam: ['The timed exam', 'Choose a length. The clock starts at once.'], daily: ['The daily puzzle', 'Tap the cells of a group, press Make a group, write the rule, and press Check.'], report: ['Your report card', 'Here you see your best test and your grade for every chapter.'], words: ['All words', 'Type a few letters to find a word, or ask me.'], start: ['Where to start', 'Choose one of the two. The questions stop as soon as they know enough.']
 };
@@ -37,11 +37,11 @@ function place() {
   if (h.startsWith('mission-')) { const x = Missions.byId(h.slice(8)); return [x ? x.name : 'A mission', ['Read the story and play with the switches. Then press Build it.', 'Read the case and choose what the machine should do.', 'Group the 1s on the map. The rule writes itself.', 'Flip the switches and watch your machine. Then finish the mission.'][Math.max(0, $$('.steps4 li').findIndex(l => l.className === 'now'))] || 'Pick the next story.']; }
   if (!m) return TIPS[h] || TIPS.home; const n = +m[2], id = `${m[2]}.${m[3]}`, l = C.lesson(id), c = C.chapter(n);
   if (m[1] === 'lesson') return [`Lesson ${id}: ${l ? l.title.replace(/`/g, '') : ''}`, press]; if (m[1] === 'train') return ['Practice', press]; if (m[1] === 'review') return [`Review of chapter ${n}`, 'Three short questions, so that you do not forget.']; if (m[1] === 'test') return [`Test of chapter ${n}`, 'Ten questions, and eight right answers are enough.'];
-  return [`Chapter ${n}: ${c ? c.title : ''}`, C.open(n) ? 'Do the lessons from top to bottom, and then take the test.' : `This chapter is locked. Pass the test of chapter ${n - 1} with ${C.PASS}% or more, and it opens.`];
+  return [`Chapter ${n}: ${c ? c.title : ''}`, 'Do the lessons from top to bottom, and then take the test.'];
 }
 
 /* ---------- The panel ---------- */
-const TRY = ['prime implicant', 'don’t care', 'latch or flip-flop', 'binary to decimal', 'Verilog'], GO = ['Course', 'Calculator', 'Check my work', 'Missions', 'Practice', 'Timed exam', 'Daily puzzle', 'Report card', 'Words', 'Level check', 'Settings'];
+const TRY = ['prime implicant', 'don’t care', 'latch or flip-flop', 'binary to decimal', 'Verilog'], GO = ['Course', 'All lessons', 'Calculator', 'Check my work', 'Missions', 'Practice', 'Timed exam', 'Daily puzzle', 'Report card', 'Words', 'Level check', 'Settings'];
 const goTo = p => p.act ? `<button type="button" class="chip2" data-act="${p.act}">${p.t}</button>` : `<a class="chip2" href="#${p.go}">${p.t}</a>`, ask = w => `<button type="button" class="chip2 q" data-q="${esc(w)}">${esc(w)}</button>`;
 const auto = () => Say.can ? `<button type="button" class="gswitch" role="switch" aria-checked="${set().read === true}" data-act="auto"><span><b>Read every card to me</b><small>Questions, tasks and answers, as soon as they appear</small></span><i></i></button>` : '';
 const reader = text => Say.can ? `<button type="button" class="btn go" data-read="${text}">${ic(Say.active ? 'stop' : 'sound')} <span>${Say.active ? 'Stop' : text}</span></button>` : '';
@@ -51,13 +51,11 @@ function start() {
   return `<div class="gsay">${Fx.bit('happy', 64)}<div><b>${esc(title)}</b><p>${esc(tip)}</p></div></div><div class="acts2">${reader(reads)}${onIt ? '' : `<a class="btn" href="#${next.href}">${esc(next.label)}</a>`}</div>${auto()}
     <h3>${words.length ? 'Words on this card' : 'Try one of these'}</h3><div class="chips2">${(words.length ? words : TRY).map(ask).join('')}</div><h3>Take me to</h3><div class="chips2">${GO.map(t => goTo(Find.PAGES.find(p => p.t === t))).join('')}</div>`;
 }
-/* A lesson of a locked chapter leads to the chapter, where it says how to open it. */
-const shut = x => { const n = x.lesson ? C.chapterOf(x.lesson) : x.chapter; return n && !C.open(n) ? n : 0; };
-const line = x => { const n = shut(x), inner = `<small>${x.kind}${n ? ` ${ic('lock')} after chapter ${n - 1}` : ''}</small><b>${fmt(x.title)}</b><span>${fmt(x.snip)}</span>`; return x.act ? `<button type="button" class="gitem" data-act="${x.act}">${inner}</button>` : x.go ? `<a class="gitem" href="#${n ? 'chapter-' + n : x.go}">${inner}</a>` : `<div class="gitem">${inner}</div>`; };
+const line = x => { const inner = `<small>${x.kind}</small><b>${fmt(x.title)}</b><span>${fmt(x.snip)}</span>`; return x.act ? `<button type="button" class="gitem" data-act="${x.act}">${inner}</button>` : x.go ? `<a class="gitem" href="#${x.go}">${inner}</a>` : `<div class="gitem">${inner}</div>`; };
 function results(q) {
   const r = Find.search(q), f = Find.asRule(q); let out = r.fixed ? `<p class="small">I looked for <b>${esc(r.fixed)}</b>.</p>` : '';
   if (f) out += `<button type="button" class="gitem calc1" data-act="solve"><small>Calculator</small><b>Solve <span class="t">Y = ${esc(f.text)}</span></b><span>See the map, the shortest rule and every step</span></button>`;
-  out += r.defs.map((x, i) => { const l = x.lesson && C.lesson(x.lesson), n = shut(x); return `<section class="gdef"><h3>${esc(x.title)}</h3><p>${fmt(x.text)}</p><div class="acts2">${Say.can ? `<button type="button" class="btn quiet" data-say="${i}">${ic('sound')} Listen</button>` : ''}${l ? n ? `<span class="small">${ic('lock')} More in lesson ${l.id}, after the test of chapter ${n - 1}</span>` : `<a class="btn quiet" href="#${href(l.id)}">${ic('book')} Lesson ${l.id}: ${fmt(l.title)}</a>` : ''}</div></section>`; }).join('');
+  out += r.defs.map((x, i) => { const l = x.lesson && C.lesson(x.lesson); return `<section class="gdef"><h3>${esc(x.title)}</h3><p>${fmt(x.text)}</p><div class="acts2">${Say.can ? `<button type="button" class="btn quiet" data-say="${i}">${ic('sound')} Listen</button>` : ''}${l ? `<a class="btn quiet" href="#${href(l.id)}">${ic('book')} Lesson ${l.id}: ${fmt(l.title)}</a>` : ''}</div></section>`; }).join('');
   if (r.items.length && !f) out += `${r.defs.length ? '<h3>More about it</h3>' : ''}${r.items.map(line).join('')}`;
   return out || `<div class="gsay">${Fx.bit('sad', 64)}<div><b>I did not find that here</b><p>I only know what is on this site. Try one word, such as a name from your lesson.</p></div></div><h3>Try one of these</h3><div class="chips2">${TRY.map(ask).join('')}</div><h3>Take me to</h3><div class="chips2">${GO.slice(0, 6).map(t => goTo(Find.PAGES.find(p => p.t === t))).join('')}</div>`;
 }

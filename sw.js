@@ -1,7 +1,7 @@
 /* Keeps a copy of the site on the device, so that the app opens at once and works without internet.
    After each start it looks for a newer version in the background. A new version is only used when all of it has arrived. */
 'use strict';
-const STORE = 'kmaps', ROOT = self.registration.scope, FILES = [
+const STORE = 'kmaps', VOICE = 'kmaps-voice', ROOT = self.registration.scope, FILES = [
   './',
   'css/fonts.css',
   'css/guide.css',
@@ -42,6 +42,7 @@ const STORE = 'kmaps', ROOT = self.registration.scope, FILES = [
   'js/ui.js',
   'js/vendor/three.js',
   'js/install.js',
+  'voice/list.js',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -57,7 +58,9 @@ async function refresh() {
 }
 self.addEventListener('install', e => { e.waitUntil((async () => { const got = await load(FILES), c = await caches.open(STORE); for (const [u, r] of got) await c.put(u, r); await self.skipWaiting(); })()); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+/* The voice: a sentence that was read once stays on the device, so that it can be read again without internet. */
+async function clip(q) { const c = await caches.open(VOICE), hit = await c.match(q.url); if (hit) return hit; const r = await fetch(q); if (r.ok) c.put(q.url, r.clone()).catch(() => { /* no room left */ }); return r; }
 self.addEventListener('fetch', e => {
-  const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || !u.href.startsWith(ROOT)) return; const page = q.mode === 'navigate', key = page ? ROOT : u.origin + u.pathname; if (page && u.pathname !== new URL(ROOT).pathname && !u.pathname.endsWith('/index.html')) return;
+  const q = e.request, u = new URL(q.url); if (q.method === 'GET' && u.href.startsWith(ROOT + 'voice/') && u.pathname.endsWith('.mp3')) return e.respondWith(clip(q)); if (q.method !== 'GET' || !u.href.startsWith(ROOT)) return; const page = q.mode === 'navigate', key = page ? ROOT : u.origin + u.pathname; if (page && u.pathname !== new URL(ROOT).pathname && !u.pathname.endsWith('/index.html')) return;
   e.respondWith((async () => { const c = await caches.open(STORE), hit = await c.match(key); return hit || fetch(q); })()); if (page) e.waitUntil(refresh());
 });

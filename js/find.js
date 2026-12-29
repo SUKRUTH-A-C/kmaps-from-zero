@@ -22,7 +22,8 @@ const ALSO = { 'sum of products (SOP)': 'sop, sum of products, sum of product', 
 const AKA = { '1.5': 'binary to decimal, binary to number, binary to normal number', '1.6': 'decimal to binary, number to binary', '4.5': 'binary to gray, binary to gray code', '12.5': 'binary to hexadecimal, hexadecimal to binary, binary to octal, octal to binary', '12.6': 'decimal to hexadecimal, hexadecimal to decimal, decimal to octal, octal to decimal, base change', '12.7': 'fraction to binary, binary fraction, binary point', '12.12': 'gray to binary, gray code to binary', '12.9': 'negative numbers, signed numbers', '12.10': 'binary subtraction, subtraction', '12.8': 'binary addition, addition', '2.8': 'logic gates', '7.7': 'essential groups', '7.8': 'full method', '8.5': 'seven segment display, 7 segment', '13.6': 'boolean laws, laws of boolean algebra, boolean rules', '15.8': 'flip flop conversion' };
 /* go: the page, act: something that happens at once */
 const PAGES = [
-  { t: 'Course', go: 'learn', s: 'All 16 chapters. Pass the test of a chapter, and the next one opens.', k: 'learn chapters lessons islands journey path study syllabus topics contents' },
+  { t: 'Course', go: 'learn', s: 'The guided way through all 16 chapters, one step at a time.', k: 'learn chapters islands journey path study guided order' },
+  { t: 'All lessons', go: 'lessons', s: 'Every lesson of every chapter on one page, all of them open. Learn in any order.', k: 'lessons list all chapters open unlocked every syllabus topics contents index free any order modules' },
   { t: 'Calculator', go: 'calculator', s: 'Tap the cells, type the numbers, type a rule or fill a table. You get the shortest answer, every step, the circuit and the code.', k: 'solve solver solution kmap minimise minimize simplify expression answer sop pos circuit diagram verilog vhdl code minterms maxterms quine mccluskey 2 3 4 5 6 variable letters' },
   { t: 'Check my work', go: 'check', s: 'Put in your own groups and your answer. You see the first step that is wrong, and why.', k: 'homework verify correct wrong mistake my answer notebook assignment' },
   { t: 'Missions', go: 'missions', s: 'Six stories from real life. Turn each one into a machine that works, and collect stars.', k: 'games play stars machine story project stair light talent show water tank seat belt lift clock' },
@@ -37,8 +38,8 @@ const PAGES = [
 ];
 const HELP = [
   { t: 'How do I start?', s: 'New to all of this? Start with lesson 1.1. If you know some of it, let the level check find the right chapter with a few questions.', go: 'start', k: 'begin beginner first where start new starting' },
-  { t: 'How do I find my way around?', s: 'Learn has the course, Missions the stories, and the calculator solves any map. Practice, exam, daily puzzle, report card and words are in the row at the top of the course. Or just type here where you want to go.', go: 'learn', k: 'navigate navigation menu lost find way pages site website sections back' },
-  { t: 'Why is a chapter locked?', s: 'Pass the test of the chapter before it with 80% or more, and it opens. The level check can also open chapters for you.', go: 'learn', k: 'unlock lock open next chapter cannot access closed blocked' },
+  { t: 'How do I find my way around?', s: 'Learn has the course, All lessons has every lesson on one page, Missions has the stories, and the calculator solves any map. Practice, exam, daily puzzle, report card and words are in the row at the top of the course. Or just type here where you want to go.', go: 'learn', k: 'navigate navigation menu lost find way pages site website sections back' },
+  { t: 'Are all chapters open?', s: 'Yes. Nothing is locked. Go to All lessons and start with any lesson you like. The course shows a good order, but you do not have to follow it.', go: 'lessons', k: 'unlock lock locked open next chapter cannot access closed blocked skip' },
   { t: 'How do I pass a test?', s: 'A test has ten questions, and eight right answers are enough. You may try again as often as you like, and each time you get other questions.', go: 'learn', k: 'retake again fail failed 80 percent chapter test pass mark' },
   { t: 'How do I make a group?', s: 'Tap the cells of the group, or draw over them with the mouse. Then press Make a group. Tap a group under the map to remove it.', go: 'lesson-5-5', k: 'draw circle select cells grouping ones 1s form loop remove delete' },
   { t: 'What are the rules for groups?', s: 'Only 1s. Sizes 1, 2, 4, 8 or 16. Full rectangles. As big as possible. Cover every 1. As few groups as possible.', go: 'lesson-5-5', k: 'grouping rules size sizes allowed ones 1s diagonal' },
@@ -126,6 +127,6 @@ function wordsIn(text) { if (!DOCS) build(); let t = ` ${split(text).join(' ')} 
 /* Is the question itself a rule, such as AB + A'C? Then the calculator can solve it. */
 function asRule(text) { const s = String(text).replace(/[’‘′]/g, "'").replace(/^.*?(?:simplify|solve|shorten|reduce|minimi[sz]e|y ?=)\s*/i, '').trim(); if (!/^[a-f'()+ ]+$/i.test(s) || !/['+(]/.test(s) || !/[a-f]/i.test(s) || /[a-z]{2,}/.test(s.replace(/[A-F]/g, '')) && !/['+]/.test(s)) return null; try { const t = L.parse(s, L.LETTERS), v = L.lettersIn(t), n = Math.max(2, L.LETTERS.indexOf(v[v.length - 1]) + 1); return { text: s.toUpperCase(), vars: n, ones: L.tableOf(t, n).flatMap((x, i) => x ? [i] : []), xs: [] }; } catch (_) { return null; } }
 
-const api = { search, wordsIn, asRule, norm, PAGES };
+const api = { search, wordsIn, asRule, norm, PAGES, extra: WORDS };
 if (node) module.exports = api; else root.Find = api;
 })(typeof window !== 'undefined' ? window : globalThis);
